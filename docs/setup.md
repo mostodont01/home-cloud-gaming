@@ -20,3 +20,8 @@
 - Stream only the game, not the whole desktop: Sunshine "Applications" can start a game directly; a virtual display (e.g. Apollo fork / virtual display driver) could keep the PC's real screen free.
 - Old NVENC path: an older Sunshine build or own streamer using Video Codec SDK ≤ 11 might still drive Kepler NVENC.
 - Ethernet cable for the desktop instead of Wi-Fi.
+
+## 2026-12-18: one app per game
+- `host/games.json` lists the Steam games on the desktop; `python3 host/make_apps.py > apps.json` turns them into Sunshine apps (`steam://rungameid/<id>`).
+- Installed to `C:\Program Files\Sunshine\config\apps.json` (original kept as `apps.json.bak`), then `net stop/start SunshineService`.
+- Moonlight preset (laptop, flatpak config): 1280×720, 60 FPS, 10 Mbps, H.264, V-Sync off.
