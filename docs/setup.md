@@ -1,0 +1,22 @@
+# Setup log
+
+## 2026-12-18: first install
+
+- **Desktop:** `winget install --id LizardByte.Sunshine -e --silent` (Sunshine 2026.914.233613). Runs as `SunshineService`.
+  Web UI: https://192.168.1.87:47990 (LAN only; self-signed certificate warning is normal).
+- **Laptop:** `flatpak install --user flathub com.moonlight_stream.Moonlight` → run `flatpak run com.moonlight_stream.Moonlight`.
+- Both on home Wi-Fi: desktop 192.168.1.87, laptop 192.168.1.58 (DHCP, may change).
+
+### Encoder probe (from `C:\Program Files\Sunshine\config\sunshine.log`)
+- `nvenc`: **fails**: `NvEncInitializeEncoder() failed: NV_ENC_ERR_INVALID_PARAM`. Quadro K4000 = Kepler, first-gen NVENC, driver 475.14 (last Kepler branch); Sunshine needs Pascal+.
+- `quicksync`, `amdvce`, `mediafoundation`: not supported.
+- **Using `libx264` (software, CPU).** The i7-4770S has to encode *and* run the game → start at 720p60, ~10 Mbps.
+- No ViGEmBus → no gamepad yet (keyboard + mouse work).
+
+`host/check.ps1` prints service state, IPs and the encoder lines of the log:
+`scp host/check.ps1 desktop:check-hcg.ps1 && ssh desktop powershell -ExecutionPolicy Bypass -File check-hcg.ps1`
+
+## Ideas to try
+- Stream only the game, not the whole desktop: Sunshine "Applications" can start a game directly; a virtual display (e.g. Apollo fork / virtual display driver) could keep the PC's real screen free.
+- Old NVENC path: an older Sunshine build or own streamer using Video Codec SDK ≤ 11 might still drive Kepler NVENC.
+- Ethernet cable for the desktop instead of Wi-Fi.

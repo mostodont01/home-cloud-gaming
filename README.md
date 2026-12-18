@@ -15,7 +15,7 @@ My own "GeForce Now": games run on my desktop PC (Windows 11) and stream to my l
 
 ## Status
 
-Idea / first steps: see the plan in the chat and `docs/` as it grows.
+Sunshine + Moonlight installed (2026-12-18); NVENC fails on the Kepler card, so the stream is encoded on the CPU. See [docs/setup.md](docs/setup.md).
 
 ## Plan
 
