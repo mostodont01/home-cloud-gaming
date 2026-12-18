@@ -30,3 +30,11 @@
 Opening the web UI at the LAN address gives "CSRF Protection Error". Fix: `host/sunshine.conf` →
 `C:\Program Files\Sunshine\config\sunshine.conf` with `csrf_allowed_origins = https://192.168.1.87:47990`
 (no trailing space: cmd `echo ... &&` adds one, so write it with PowerShell `Set-Content`), then restart the service.
+
+## Mouse and keyboard dead in the stream: the PC's `off` command
+Picture fine, pointer stuck or flickering, no clicks. Sunshine received the input (visible with `min_log_level = debug`),
+but `off -p ...` (own script in `~\bin` on the desktop: screens off + input lock) was still running and its low-level hooks swallowed everything.
+- Fixed 2026-12-18 in `off.cs`: events marked as injected (`LLKHF_INJECTED` / `LLMHF_INJECTED`) pass through; only the PC's own keyboard and mouse are blocked, wake or unlock.
+- The screens may stay on until 5 minutes after the last remote input.
+- Any program on the PC that simulates input gets through too. Old version: `off.cs.bak`, `off.ps1.bak`.
+- If it happens again: check for another program with a mouse hook.
