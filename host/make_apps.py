@@ -21,6 +21,10 @@ BASE_APPS = [
 ]
 
 
+# Where the cover PNGs (host/covers/<steam_id>.png) are copied on the desktop.
+COVERS_DIR = r"C:\Program Files\Sunshine\config\covers"
+
+
 def steam_app(game: dict) -> dict:
     """One Sunshine app that launches a Steam game by its app id."""
     if not str(game.get("name", "")).strip():
@@ -32,7 +36,7 @@ def steam_app(game: dict) -> dict:
         "name": game["name"],
         # Steam owns the game process, so Sunshine just hands the URL over.
         "detached": [f"steam://rungameid/{steam_id}"],
-        "image-path": "steam.png",
+        "image-path": f"{COVERS_DIR}\\{steam_id}.png",
     }
 
 

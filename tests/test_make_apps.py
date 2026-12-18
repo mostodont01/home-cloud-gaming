@@ -12,6 +12,13 @@ def test_game_becomes_steam_url_app():
     app = make_apps.steam_app({"name": "Satisfactory", "steam_id": 526870})
     assert app["name"] == "Satisfactory"
     assert app["detached"] == ["steam://rungameid/526870"]
+    assert app["image-path"].endswith("\\covers\\526870.png")
+
+
+def test_every_shipped_game_has_a_cover():
+    host = Path(make_apps.__file__).parent
+    for g in json.loads((host / "games.json").read_text()):
+        assert (host / "covers" / f"{g['steam_id']}.png").is_file(), g["name"]
 
 
 def test_keeps_desktop_and_big_picture_first():
