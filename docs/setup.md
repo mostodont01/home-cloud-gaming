@@ -25,3 +25,8 @@
 - `host/games.json` lists the Steam games on the desktop; `python3 host/make_apps.py > apps.json` turns them into Sunshine apps (`steam://rungameid/<id>`).
 - Installed to `C:\Program Files\Sunshine\config\apps.json` (original kept as `apps.json.bak`), then `net stop/start SunshineService`.
 - Moonlight preset (laptop, flatpak config): 1280×720, 60 FPS, 10 Mbps, H.264, V-Sync off.
+
+## Web UI from the laptop: CSRF error
+Opening the web UI at the LAN address gives "CSRF Protection Error". Fix: `host/sunshine.conf` →
+`C:\Program Files\Sunshine\config\sunshine.conf` with `csrf_allowed_origins = https://192.168.1.87:47990`
+(no trailing space: cmd `echo ... &&` adds one, so write it with PowerShell `Set-Content`), then restart the service.
