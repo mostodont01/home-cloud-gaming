@@ -1,6 +1,5 @@
 [
-  {"name": "Euro Truck Simulator 2", "steam_id": 227300},
-  {"name": "American Truck Simulator", "steam_id": 270880},
+  {"name": "Grand Theft Auto V", "epic_id": "0584d2013f0149a791e7b9bad0eec102:6e563a2c0f5f46e3b4e88b5f4ed50cca:9d2d0eb64d5c44529cece33fe2a46482", "cover": "gta-v"},
   {"name": "Satisfactory", "steam_id": 526870},
   {"name": "Sons Of The Forest", "steam_id": 1326470},
   {"name": "The Forest", "steam_id": 242760},

@@ -5,6 +5,7 @@ instead of showing the whole desktop. Usage:
     python3 host/make_apps.py [games.json] > apps.json
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,22 +22,40 @@ BASE_APPS = [
 ]
 
 
-# Where the cover PNGs (host/covers/<steam_id>.png) are copied on the desktop.
+# Where the cover PNGs (host/covers/<cover>.png) are copied on the desktop.
 COVERS_DIR = r"C:\Program Files\Sunshine\config\covers"
 
 
-def steam_app(game: dict) -> dict:
-    """One Sunshine app that launches a Steam game by its app id."""
+def launch_url(game: dict) -> str:
+    """The address that starts the game through the store that owns it."""
+    if ("steam_id" in game) == ("epic_id" in game):
+        raise ValueError(f"{game['name']} needs either steam_id or epic_id")
+    if "steam_id" in game:
+        steam_id = int(game["steam_id"])
+        if steam_id <= 0:
+            raise ValueError(f"bad steam_id for {game['name']}: {steam_id}")
+        return f"steam://rungameid/{steam_id}"
+    # namespace:item:app, as in the desktop shortcut that Epic creates.
+    if not re.fullmatch(r"\w+:\w+:\w+", game["epic_id"]):
+        raise ValueError(f"bad epic_id for {game['name']}: {game['epic_id']}")
+    path = game["epic_id"].replace(":", "%3A")
+    return f"com.epicgames.launcher://apps/{path}?action=launch&silent=true"
+
+
+def cover_name(game: dict) -> str:
+    """Cover file name without .png: the Steam id unless the game sets its own."""
+    return str(game.get("cover") or game["steam_id"])
+
+
+def game_app(game: dict) -> dict:
+    """One Sunshine app that launches a game through Steam or Epic."""
     if not str(game.get("name", "")).strip():
         raise ValueError(f"game without a name: {game!r}")
-    steam_id = int(game["steam_id"])
-    if steam_id <= 0:
-        raise ValueError(f"bad steam_id for {game['name']}: {steam_id}")
     return {
         "name": game["name"],
-        # Steam owns the game process, so Sunshine just hands the URL over.
-        "detached": [f"steam://rungameid/{steam_id}"],
-        "image-path": f"{COVERS_DIR}\\{steam_id}.png",
+        # The store owns the game process, so Sunshine just hands the URL over.
+        "detached": [launch_url(game)],
+        "image-path": f"{COVERS_DIR}\\{cover_name(game)}.png",
     }
 
 
@@ -44,7 +63,7 @@ def build(games: list[dict]) -> dict:
     names = [g["name"] for g in games]
     if len(names) != len(set(names)):
         raise ValueError("duplicate game names")
-    return {"env": {}, "apps": BASE_APPS + [steam_app(g) for g in games]}
+    return {"env": {}, "apps": BASE_APPS + [game_app(g) for g in games]}
 
 
 def main(argv: list[str]) -> None:
